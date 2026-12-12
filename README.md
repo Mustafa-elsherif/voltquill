@@ -2,6 +2,8 @@
 
 # Voltquill
 
+[Open the instrument](https://mustafa-elsherif.github.io/voltquill/) · [Download releases](https://github.com/Mustafa-elsherif/voltquill/releases)
+
 A browser instrument for studying how ten-bit ADC readings become voltage, current and resistance. Start with a simulated waveform. A compatible serial device can replace the simulation for an entire capture.
 
 ![Voltquill showing the simulated voltage channel and auto-scaled trace](assets/1440.png)
