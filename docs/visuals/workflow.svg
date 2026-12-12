@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 528" width="480" height="528" role="img">
+<title>A bench session</title>
+<rect width="480" height="528" rx="8" fill="#dbdad1"/>
+<g font-family="Arial, sans-serif">
+<text x="20" y="39" font-size="25" font-weight="700" fill="#242826">A bench session</text>
+<g transform="translate(0,58)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">01</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Check the source label</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Simulation starts without device access</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,152)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">02</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Choose V, A or Ω</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Switching channels clears previous values</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,246)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">03</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Adjust or observe</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Move the slider or inspect serial samples</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,340)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">04</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Hold acquisition</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Freeze the trace and check its range</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,434)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">05</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Save CSV</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Keep source, UTC time, ADC code and unit</text>
+</g>
+
+</g>
+</svg>

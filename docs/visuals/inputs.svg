@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="358" viewBox="0 0 480 358">
+<title>Conceptual signal paths inferred from the three original equations</title>
+<rect width="480" height="358" fill="#202b27"/>
+<g font-family="Arial, sans-serif" font-size="17" fill="#c1f6c8">
+<text x="18" y="31" font-weight="bold">Concept only · no protection shown</text>
+<g stroke="#c1f6c8" stroke-width="2" fill="none">
+<path d="M22 86H92V76H166V86H260V76H334V86H450 M214 86V124H308"/>
+<path d="M22 198H105 M105 176H263V220H105Z M263 198H316"/>
+<path d="M22 282H92V272H166V282H260V272H334V282H450 M214 282V324H308"/>
+<path d="M92 86v10h74V86 M260 86v10h74V86 M92 282v10h74V282 M260 282v10h74V282"/>
+</g>
+<circle cx="214" cy="86" r="4"/><circle cx="214" cy="282" r="4"/>
+<text x="18" y="68">Vin</text><text x="108" y="68">4 R</text><text x="291" y="68">R</text><text x="406" y="68">GND</text>
+<text x="320" y="130">A0 · voltage</text>
+<text x="22" y="182">Signal</text><text x="139" y="204">ACS712</text><text x="324" y="204">A1 · current</text>
+<text x="18" y="262">Vref</text><text x="114" y="262">Rx</text><text x="270" y="262">10 kΩ</text><text x="406" y="262">GND</text>
+<text x="318" y="330">A2 · resistance</text>
+</g></svg>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Voltquill · Instrument bench</title>
+    <link rel="icon" href="mark.svg" />
+    <link rel="stylesheet" href="meter.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="case" aria-label="Instrument">
+        <header>
+          <img src="mark.svg" width="48" alt="" />
+          <h1>Voltquill</h1>
+          <b>VQ–01 &nbsp; / &nbsp; DC LAB</b>
+        </header>
+        <div class="bench">
+          <div class="face">
+            <div class="line">
+              <strong id="source">Simulation</strong
+              ><span id="state">Running</span>
+            </div>
+            <div class="display">
+              <output aria-live="off" id="reading" aria-label="Reading"
+                >—</output
+              >
+              <span id="unit">V</span>
+            </div>
+            <div class="line">
+              <span id="adc"></span><span>10-bit ADC</span>
+            </div>
+            <svg
+              viewBox="0 0 520 156"
+              role="img"
+              aria-label="Last 100 samples, automatically scaled vertically"
+            >
+              <defs>
+                <pattern
+                  id="grid"
+                  width="26"
+                  height="26"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path d="M26 0H0V26" stroke="#557464" fill="none" />
+                </pattern>
+              </defs>
+              <rect width="520" height="156" fill="url(#grid)" />
+              <path id="signal" stroke="#b2f7b9" stroke-width="3" fill="none" />
+            </svg>
+            <div class="line">
+              <span id="bounds"></span><span>Auto scale</span>
+            </div>
+          </div>
+          <section class="keys" aria-label="Controls">
+            <h2>Function</h2>
+            <div id="modes">
+              <button id="voltage" aria-pressed="true">
+                V <span>Voltage</span></button
+              ><button id="current" aria-pressed="false">
+                A <span>Current</span></button
+              ><button id="resistance" aria-pressed="false">
+                Ω <span>Resistance</span>
+              </button>
+            </div>
+            <label for="level">Simulated ADC centre</label
+            ><input id="level" type="range" min="70" max="940" value="480" />
+            <div class="controls">
+              <button id="hold">Hold</button><button id="save">Save CSV</button>
+            </div>
+            <button id="connect">Connect serial</button>
+            <p id="note" role="status"></p>
+          </section>
+        </div>
+        <div class="base">
+          Bench simulation &amp; USB serial reader &nbsp; / &nbsp; No safety
+          rating
+        </div>
+      </section>
+      <p class="safety">
+        <b>Learning equipment only.</b> Never connect to mains, energized
+        circuits or unknown sources. Serial values are unverified. Use
+        simulation without hardware.
+      </p>
+      <details>
+        <summary>How to read this instrument</summary>
+        <p>
+          Simulation creates a synthetic ripple every 250 ms. Change its centre
+          with the slider. The trace covers up to 100 samples. Min and max
+          describe the visible window. OL means clipping, an invalid input or
+          current outside ±5 A.
+        </p>
+        <p>
+          Use Connect serial only with trusted Voltquill firmware. The browser
+          reads at 115200 baud. It never writes to the port. A valid frame
+          proves format only. For voltage and current, calibrate the reference,
+          divider, offset and gain before interpreting readings. Resistance uses
+          a nominal 10 kΩ reference.
+        </p>
+        <p>
+          Hold pauses capture. Source or function changes clear the buffer. Save
+          CSV exports up to 1,000 samples with source, timestamp, mean ADC code,
+          channel, value and unit.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>

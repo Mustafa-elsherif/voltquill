@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 528" width="480" height="528" role="img">
+<title>The measurement chain</title>
+<rect width="480" height="528" rx="8" fill="#dbdad1"/>
+<g font-family="Arial, sans-serif">
+<text x="20" y="39" font-size="25" font-weight="700" fill="#242826">The measurement chain</text>
+<g transform="translate(0,58)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">01</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Uno R3 · ATmega328P</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">A0, A1 and A2 sample sensor outputs</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,152)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">02</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Firmware · ten samples</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Sum each channel and mark clipped inputs</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,246)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">03</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">USB serial · 115200 baud</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">VQ1 frame carries three sums and flags</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,340)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">04</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Browser · input selection</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Use serial frames or a synthetic waveform</text>
+<path d="M42 74v17m-6-6 6 6 6-6" fill="none" stroke="#9b301e" stroke-width="3"/>
+</g>
+<g transform="translate(0,434)">
+<rect x="18" width="444" height="74" rx="4" fill="white" stroke="#242826"/>
+<text x="30" y="30" font-size="18" font-weight="700" fill="#9b301e">05</text>
+<text x="69" y="30" font-size="21" font-weight="700" fill="#242826">Conversion and buffer</text>
+<text x="30" y="58" font-size="18" font-weight="400" fill="#23343a">Display one channel and export local CSV</text>
+</g>
+
+</g>
+</svg>

@@ -1,152 +1,57 @@
-# ⚡ Arduino-Based Smart Digital Multimeter
+<img src="docs/visuals/logo.svg" width="290" alt="Voltquill">
 
-> Real-Time Measurement System with Web Dashboard
-> Elsewedy University of Technology - Polytechnic of Egypt
-> Supervised by: **Prof. Dalia Elsheakh**
+# Voltquill
 
----
+A browser instrument for studying how ten-bit ADC readings become voltage, current and resistance. Start with a simulated waveform. A compatible serial device can replace the simulation for an entire capture.
 
-## 📌 Project Overview
+![Voltquill showing the simulated voltage channel and auto-scaled trace](assets/1440.png)
 
-An Arduino-based smart digital multimeter that measures **Voltage**, **Current**, and **Resistance** in real time. Readings are transmitted over Wi-Fi to a Node.js server and displayed live on a web dashboard with charts, alarms, and CSV export - fully functional even without hardware via built-in Simulation Mode.
+[Phone layout](assets/390.png) · [Uno firmware](firmware/Voltquill/Voltquill.ino) · [Conversion functions](web/meter.js)
 
----
+**Educational prototype.** No physical calibration, safety rating or hardware validation. Never use this with mains, energized circuits or unknown sources. Do not attach probes directly to microcontroller pins. All displayed ranges are mathematical. Use simulation when hardware suitability is uncertain.
 
-## 🏗️ System Architecture
+## Capture a trace
 
-```
-Arduino + Sensors
- │
- C++ Firmware (10-sample averaging, error %, JSON)
- │
- Wi-Fi - HTTP POST every 1 second
- │
- Node.js Server - Port 3000
- │
- WebSocket - Real-time push
- │
- Dashboard Browser - localhost:3000
-```
+<img src="docs/visuals/workflow.svg" width="480" alt="Choose a source and channel, change the simulated signal, hold capture, then save a source-labelled CSV.">
 
----
+The simulator varies an ADC code around the slider setting every 250 ms. The graph stretches up to 100 samples across its width and rescales vertically. Short runs and held captures have different time spans. CSV timestamps record browser receipt time. Export includes the latest 1,000 samples. Save before changing mode or disconnecting. Both actions clear the buffer.
 
-## 🚀 Features
+## Inside the instrument
 
-- 📊 **Live Measurement Cards** - Voltage, Current, Resistance & Error % with animated progress bars, updated every second
-- 📈 **Live Charts** - Voltage & Current history showing last 20 readings via Chart.js
-- 🚨 **Smart Alarm System** - Red banner + card highlight when values exceed configurable thresholds
-- ⚙️ **Settings Panel** - Configure Server IP for Arduino connection and set custom alarm thresholds
-- 📋 **Data Log Table** - Live table keeping last 50 readings with timestamps
-- 💾 **CSV Export** - One-click download of all recorded data, also auto-saved on server as `data.csv`
-- 🎮 **Simulation Mode** - Fully functional without Arduino hardware connected
+<img src="docs/visuals/architecture.svg" width="480" alt="An Uno averages by sending ten-sample sums to a read-only browser client that converts one selected channel. Simulation substitutes synthetic codes.">
 
----
+The original sketch combined ESP8266 networking with three analog inputs and a nominal 5 V reference. That pin and reference combination needs a different board or external conversion hardware. The replacement targets the [Arduino Uno R3](https://docs.arduino.cc/hardware/uno-rev3). It moves the original 16×2 LCD and D5 mode control functions into the browser. No Wi-Fi credentials, HTTP collector or background simulation can enter a serial session.
 
-## 🛠️ Software Stack
+### What the equations imply
 
-| Layer | Technology |
-|-------|-----------|
-| Firmware | Arduino C++, ArduinoJson, ESP8266WiFi, ESP8266HTTPClient, LiquidCrystal_I2C, Wire.h |
-| Backend | Node.js, Express, WebSocket (ws), fs |
-| Frontend | HTML5, CSS3, JavaScript, Chart.js |
-| Communication | HTTP POST (Arduino → Server), WebSocket (Server → Browser) |
-| Logging | Local CSV - `data.csv` (auto-created on first run) |
+![Conceptual divider with a four-to-one resistor ratio feeding A0, ACS712 output feeding A1 and an unknown above a ten-kilohm reference feeding A2](docs/visuals/inputs.svg)
 
----
+The original repository contained no verified schematic. This drawing describes ideal signal paths inferred from the formulas. Component ratings, input protection, conditioning, isolation, sensor supply and layout are unspecified. It is insufficient for construction.
 
-## 📁 Project Structure
+Let *c* be the mean of ten codes, and *u = 5c / 1023* the endpoint-scaled pin voltage in volts. Each input discards one conversion after channel selection. A rail hit in any retained sample invalidates that channel for the frame.
 
-```
-Smart-Multimeter/
-├── firmware/
-│ └── smart_multimeter.ino ← Arduino C++ firmware
-├── dashboard/
-│ ├── index.html ← Single-page web dashboard
-│ ├── css/
-│ │ └── style.css ← Dark-themed responsive UI
-│ └── js/
-│ └── app.js ← WebSocket client, Chart.js, alarms, CSV export
-└── server/
- ├── server.js ← Node.js backend
- ├── package.json
- └── data.csv ← Auto-generated on first run
-```
+| Input | Conversion | Interpretation |
+|---|---|---|
+| A0 | 5u V | Nominal 5:1 divider, approximately 24.4 mV per raw step |
+| A1 | (u − 2.5) / 0.185 A | Signed ACS712 assumption, approximately 26.4 mA per step. Values outside ±5 A display OL |
+| A2 | 10,000 × (5 − u) / u Ω | Unknown above the reference resistor. Resolution degrades near zero pin voltage |
 
----
+At mean code 511.5 the ideal outputs are 12.50 V, 0 A and 10,000 Ω. These are software test vectors. The 25 V full-scale extrapolation is **not a safe input rating**. Averaging helps with random noise but cannot correct offset, gain, temperature drift, ADC reference variation or divider tolerance. Calibration requires independent reference measurements of those constants. Deviation from a moving average cannot establish accuracy.
 
-## ⚙️ How to Run
+## Serial contract
 
-### Requirements
-- [Node.js](https://nodejs.org/) installed on your PC
+A trusted device emits newline-terminated ASCII at 115200 baud. For example, `VQ1,5115,5115,5115,0` contains three integer sums (0–10230) and a clipping mask (bits 0–2 correspond to A0–A2). The reader handles partial lines and discards oversized and malformed frames. After 1.6 seconds without fresh data the running display clears. The application requests a port only on user action and sends no serial commands. Frame validation cannot authenticate hardware.
 
-### Steps
+[Web Serial](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API) needs a supported browser, permission and a secure context such as HTTPS or localhost. Simulation works without that API. CSV stays local. Hosting receives ordinary static asset requests.
 
-```bash
-# 1. Navigate to the server folder
-cd Smart-Multimeter/server
+## Reproduce and test
 
-# 2. Install dependencies
-npm install
+With Node 24, run `npm ci --ignore-scripts`, `npm run check`, `npm test`, `npm run build` and `npm run serve`. Visit http://127.0.0.1:4173/. Run `npm run browser` with Edge on Windows or install Chromium using `npx playwright install --with-deps chromium` on Linux. GitHub Actions tests the instrument and deploys only `dist/` to Pages.
 
-# 3. Start the server
-node server.js
-```
+With the Arduino AVR core installed, compile using `arduino-cli compile --fqbn arduino:avr:uno firmware/Voltquill`. The sketch was compiled and linked locally against AVR core 1.8.8 with avr-g++ 7.3.0. Tests cover conversions, overload, frame parsing, CSV, five viewport widths and a mocked serial session. No board was flashed or measured.
 
-Open your browser at:
-```
-http://localhost:3000
-```
+## Original project credits
 
-The dashboard starts in **Simulation Mode** automatically - no Arduino needed.
+Elsewedy University of Technology – Polytechnic of Egypt, supervised by Prof. Dalia Elsheakh. The [original submission](https://github.com/Mustafa-elsherif/voltquill/tree/4fec7ede41044ff6c77c45e5e9589708a69f759d) credits Mustafa Nabil (software lead), Omar Ahmed (software assistance), Khaled Abdelkhaleq and Yousef Mohamed (hardware and circuit design), Maryem Shazly and Farah Othman (3D design), Amr Khaled and Mohamed Mostafa (integration). The historical log had no reliable source labels and is excluded from evaluation.
 
----
-
-## 🔌 Connecting Real Arduino Hardware
-
-1. Open `firmware/smart_multimeter.ino` in Arduino IDE
-2. Edit these lines:
-
-```cpp
-const char* WIFI_SSID = "YOUR_WIFI_NAME";
-const char* WIFI_PASSWORD = "YOUR_WIFI_PASSWORD";
-const char* SERVER_URL = "http://<YOUR_PC_IP>:3000/api/data";
-```
-
-3. Get your PC IP: run `ipconfig` in PowerShell and look for **IPv4 Address**
-4. Make sure Arduino and PC are on the **same Wi-Fi network**
-5. Upload firmware via Arduino IDE
-
-Once running, the Arduino sends JSON data every second:
-```json
-{
- "voltage": 12.08,
- "current": 2.52,
- "resistance": 1020,
- "avg_voltage": 12.05,
- "avg_current": 2.51,
- "error_percent": 0.25
-}
-```
-
----
-
-## 👥 Team Members
-
-| Name | Role |
-|------|------|
-| **Mustafa Nabil** | Software Lead - Full Server Development, Dashboard, Firmware, Wi-Fi Integration |
-| **Omar Ahmed** | Software Assistant - Arduino Library Research, Testing, Debugging |
-| Khaled Abdelkhaleq | Hardware & Circuit Design |
-| Yousef Mohamed | Hardware & Circuit Design |
-| Maryem Shazly | 3D Design |
-| Farah Othman | 3D Design |
-| Amr Khaled | System Integration |
-| Mohamed Mostafa | System Integration |
-
----
-
-## 🎓 Academic Info
-
-- **University:** Elsewedy University of Technology - Polytechnic of Egypt
-- **Supervisor:** Prof. Dalia Elsheakh
-- **Project Type:** SUT Projects
+Maintained by [Mustafa ElSherif](https://github.com/Mustafa-elsherif) · [MIT](LICENSE)
